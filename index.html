@@ -10,14 +10,14 @@
 <div class="teams"><div class="team purple"><div aria-hidden="true" style="font-size:40px">🟣⚡</div><label for="name0">الفريق البنفسجي</label><input id="name0" maxlength="25" value="الفريق البنفسجي"></div><div class="team gold"><div aria-hidden="true" style="font-size:40px">🟡🏆</div><label for="name1">الفريق الذهبي</label><input id="name1" maxlength="25" value="الفريق الذهبي"></div></div>
 <div class="fields"><label>الفئة العمرية<select id="mode"><option value="general">العائلة والأصدقاء</option><option value="kids">الصغار</option></select></label><label>نوع التحدي<select id="category"><option value="mixed">منوّع</option><option value="quiz">أسئلة عامة</option><option value="visual">ألغاز بصرية</option><option value="act">حركات وتمثيل</option></select></label><label>عدد الجولات<input id="rounds" type="number" min="2" max="20" value="20"></label><label>وقت الإجابة (ثانية)<input id="seconds" type="number" min="5" max="120" value="30"></label></div>
 <label class="check"><input id="stealEnabled" type="checkbox" checked> تفعيل سرقة السؤال</label>
-<div class="rules" id="rules">الإجابة الصحيحة: 10 نقاط. السرقة: 5 نقاط خلال 10 ثوانٍ، مرة واحدة بعد الخطأ أو انتهاء الوقت. التمثيل لا يُسرق. الأدوار تتناوب؛ المقدم يدير الجولة. بنك محلي تجريبي.</div><button id="begin" class="primary wide">ابدأ التحدي ⚡</button></section>
+<div class="rules" id="rules">الإجابة الصحيحة: 10 نقاط. السرقة: 5 نقاط خلال 10 ثوانٍ، مرة واحدة بعد الخطأ أو انتهاء الوقت. التمثيل لا يُسرق. الأدوار تتناوب؛ المقدم يدير الجولة. بنك أسئلة تجريبي؛ يتوفر احتياطي محلي عند تعذر الاتصال.</div><button id="begin" class="primary wide">ابدأ التحدي ⚡</button></section>
 <section id="game" hidden>
 <div class="teams" id="scoreboard"><div class="team purple" id="team0"><div class="name" id="label0"></div><div class="score" id="score0">0</div><div class="turn" id="turn0"></div></div><div class="team gold" id="team1"><div class="name" id="label1"></div><div class="score" id="score1">0</div><div class="turn" id="turn1"></div></div></div>
 <div class="gamehead"><strong id="roundLabel"></strong><span class="pill" id="phaseLabel"></span><button id="quit" class="ghost mini">إنهاء اللعبة</button></div><div class="progress"><div id="progress"></div></div>
 <div class="panel qpanel"><div id="qtype" class="qtype"></div><div id="clock" class="timer">30</div><div class="timebar"><div id="timefill"></div></div><div class="visual" id="visual" hidden></div><h2 id="question" class="qtext"></h2><div id="secret" class="secret" hidden></div><div id="choices" class="choices" hidden></div><div id="notice" class="notice" role="status" aria-live="polite"></div><div id="controls" class="controls"></div></div>
 </section>
 <section id="finish" class="panel result" hidden><div style="font-size:60px">🏆</div><div class="eyebrow">النتيجة النهائية</div><h1 id="winner"></h1><p class="muted" id="endText"></p><div class="teams"><div class="team purple"><div id="finalName0" class="name"></div><div id="finalScore0" class="score"></div></div><div class="team gold"><div id="finalName1" class="name"></div><div id="finalScore1" class="score"></div></div></div><details><summary>تفاصيل الجولات</summary><div class="log" id="history"></div></details><div class="controls"><button id="replay" class="primary">العب مرة ثانية</button><button id="settings" class="ghost">تعديل الإعدادات</button></div></section>
-<footer>قد التحدي • تجربة محلية على جهاز واحد • لا يتم إرسال بيانات اللاعبين</footer></main>
+<footer><span id="bankStatus" role="status">جاري التحقق من بنك الأسئلة...</span><br>قد التحدي • تجربة على جهاز واحد • لا يتم إرسال أسماء الفرق أو نتائجها</footer></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -106,4 +106,33 @@ if(phase==='resolved')button(state.index+1===state.questions.length?'عرض ال
 }
 function finish(early){stop();const p=state.points;$('winner').textContent=p[0]===p[1]?'تعادل الفريقان!':state.names[p[0]>p[1]?0:1]+' يفوز!';$('endText').textContent=(early?'إنهاء مبكر • ':'')+'تم حسم '+state.history.length+' من '+state.questions.length+' جولة.';for(let i=0;i<2;i++){$('finalName'+i).textContent=state.names[i];$('finalScore'+i).textContent=p[i]}$('history').replaceChildren();state.history.forEach(h=>{const div=document.createElement('div');div.textContent=h.n+'. '+h.question+' — '+h.team+' | '+h.points+' نقاط'+(h.stolen?' (سرقة)':'');$('history').append(div)});screen('finish')}
 $('begin').onclick=startGame;$('replay').onclick=startGame;$('settings').onclick=()=>screen('setup');$('quit').onclick=()=>{if(confirm('هل تريد إنهاء التحدي وعرض النتيجة الحالية؟'))finish(true)};adjust();
+const BANK_URL="https://indmfobfmndggiroklpy.supabase.co";
+const PUBLIC_KEY="sb_publishable_IyzUQ4HG7LCmEo4Ovj-8Mg_5U77iQ5E";
+async function loadCloudBank(){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),4500);
+ $('begin').disabled=true;
+ try{
+ const response=await fetch(BANK_URL+'/rest/v1/qat_questions?select=id,audience,kind,prompt,options,answer&order=id.asc&limit=1000',{headers:{apikey:PUBLIC_KEY,Accept:'application/json'},signal:controller.signal,cache:'no-store'});
+ if(!response.ok)throw Error('Bank HTTP '+response.status);
+ const data=await response.json();if(!Array.isArray(data))throw Error('Invalid data');
+ const cloud={general:[],kids:[]};const seen=new Set();
+ for(const r of data){
+ if(!r||!Object.hasOwn(cloud,r.audience)||!r.id||seen.has(r.id)||typeof r.prompt!=='string'||!r.prompt.trim())continue;
+ const a=r.answer;
+ let item;
+ if(r.kind==='act'&&a&&typeof a.word==='string'&&a.word.trim()){item=act(a.word)}
+ else if((r.kind==='quiz'||r.kind==='visual')&&a&&Array.isArray(r.options)&&r.options.length>=2&&r.options.every(x=>typeof x==='string')&&Number.isInteger(a.index)&&a.index>=0&&a.index<r.options.length){
+ if(r.kind==='visual'&&(typeof a.visual!=='string'||!a.visual.trim()))continue;
+ item=r.kind==='quiz'?quiz(r.prompt,r.options,a.index):visual(a.visual,r.prompt,r.options,a.index);
+ }
+ if(item){seen.add(r.id);cloud[r.audience].push(item)}
+ }
+ for(const audience of ['general','kids']){if(cloud[audience].length<20||!['quiz','visual','act'].every(kind=>cloud[audience].filter(x=>x.type===kind).length>=2))throw Error('Incomplete bank')}
+ banks.general=cloud.general;banks.kids=cloud.kids;
+ $('bankStatus').textContent='● بنك الأسئلة متصل • '+seen.size+' سؤالًا وتحديًا';
+ }catch(e){$('bankStatus').textContent='○ بنك الأسئلة المحلي الاحتياطي • '+(banks.general.length+banks.kids.length)+' سؤالًا وتحديًا'}
+ finally{clearTimeout(timeout);adjust();$('begin').disabled=false}
+}
+loadCloudBank();
 </script></body></html>
