@@ -1,1 +1,109 @@
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17112d"><title>قد التحدي | لعبة الفريقين</title>
+<style>
+:root{color-scheme:dark;--bg:#100d21;--panel:#201a36;--line:#39304d;--ink:#fbf8ff;--muted:#bbb1cf;--purple:#b89aff;--gold:#ffcc64;--green:#65e6ac;--red:#ff9aa7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#332052 0,transparent 48%),radial-gradient(ellipse at 95% 12%,#49351d 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,Tahoma,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:#302644;border:1px solid #55496d;border-radius:13px;padding:12px 17px;font-weight:700;transition:transform .15s,background .15s}button:hover:not(:disabled){transform:translateY(-2px);background:#43355c}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.primary{background:var(--gold);color:#25172b;border-color:transparent}.primary:hover:not(:disabled){background:#ffdc91}.ghost{background:transparent}.ok{background:#164c3c;border-color:#327a63}.bad{background:#542b3e;border-color:#8a4860}.wrap{max-width:1000px;margin:auto;padding:22px 18px 38px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{font-weight:950;font-size:clamp(24px,5vw,38px);letter-spacing:-1px}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;letter-spacing:.02em}.panel{background:linear-gradient(140deg,#251d3d,#1a162b);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:0 16px 55px #0003}.hero{text-align:center;padding:15px 0 24px}.hero h1{font-size:clamp(34px,7vw,66px);line-height:1.15;margin:12px 0}.hero p,.muted{color:var(--muted)}.eyebrow{color:var(--gold);font-weight:800;font-size:13px}.teams,.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team{border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center;position:relative;background:#19152b}.team.purple{--accent:var(--purple)}.team.gold{--accent:var(--gold)}.team.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.team .name{color:var(--accent);font-weight:800;overflow-wrap:anywhere}.team .score{font-size:42px;font-weight:950;line-height:1.2;font-variant-numeric:tabular-nums}.team .turn{font-size:12px;color:var(--muted);min-height:20px}.team label{display:block;color:var(--accent);font-weight:800;margin:5px}input,select{width:100%;background:#141024;color:var(--ink);border:1px solid #514566;border-radius:11px;padding:11px;min-width:0}.fields{margin:16px 0}.fields label{display:block;color:var(--muted);font-size:14px}.fields label input,.fields label select{margin-top:5px}.rules{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:16px 0}.wide{width:100%}.hidden,[hidden]{display:none!important}.gamehead{margin:18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.progress{height:7px;background:#302744;border-radius:9px;overflow:hidden;margin:0 0 16px}.progress div{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));transition:width .25s}.qpanel{text-align:center}.timer{font-size:clamp(36px,8vw,58px);font-weight:950;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--gold)}.timer.urgent{color:var(--red)}.timebar{width:min(260px,100%);margin:8px auto 16px;height:6px;background:#3c304d;border-radius:10px;overflow:hidden}.timebar div{height:100%;background:var(--gold);transition:width .2s linear}.qtype{display:inline-block;color:var(--purple);background:#35264f;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:800}.qtext{font-size:clamp(24px,4.5vw,38px);line-height:1.45;margin:20px 0;white-space:pre-line;overflow-wrap:anywhere}.visual{font-size:clamp(48px,12vw,88px);line-height:1.35;margin:4px 0 10px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px auto;max-width:680px}.choice{text-align:right;min-height:58px}.choice.right{border-color:var(--green);background:#174939}.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.notice{min-height:30px;font-weight:750;color:var(--muted);margin:8px auto}.notice.success{color:var(--green)}.notice.error{color:var(--red)}.secret{margin:12px auto;padding:15px;border:1px dashed var(--gold);border-radius:14px;background:#352b26;color:var(--gold);max-width:400px}.result{text-align:center}.result h1{font-size:clamp(30px,6vw,54px)}.result .teams{margin:22px auto;max-width:600px}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}.mini{font-size:12px}.settings{max-width:730px;margin:auto}.pill{background:#2e2644;border-radius:99px;padding:5px 12px;color:var(--muted);font-size:13px}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}.check input{width:auto}.log{max-height:260px;overflow:auto;text-align:right;margin:20px auto;max-width:680px}.log div{padding:8px;border-bottom:1px solid var(--line);font-size:14px}.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}@media(max-width:540px){.wrap{padding:14px 10px}.panel{border-radius:17px}.choices{grid-template-columns:1fr}.fields{gap:8px}.team{padding:10px 5px}.team .score{font-size:34px}header{margin-bottom:15px}.controls button{flex:1 1 130px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="wrap">
+<header><div><div class="brand">قد <span>التحدي</span> ⚡</div><div class="tag">منافسة • سرعة • ضحك</div></div><button id="sound" class="ghost mini" aria-pressed="false">الصوت: مغلق</button></header>
+<section id="setup" class="panel settings"><div class="hero"><div class="eyebrow">النسخة التجريبية الأولى</div><h1>مين قدّ التحدي؟</h1><p>فريقان، وقت محدود، وفرصة أخيرة لسرقة النقاط.</p></div>
+<div class="teams"><div class="team purple"><div aria-hidden="true" style="font-size:40px">🟣⚡</div><label for="name0">الفريق البنفسجي</label><input id="name0" maxlength="25" value="الفريق البنفسجي"></div><div class="team gold"><div aria-hidden="true" style="font-size:40px">🟡🏆</div><label for="name1">الفريق الذهبي</label><input id="name1" maxlength="25" value="الفريق الذهبي"></div></div>
+<div class="fields"><label>الفئة العمرية<select id="mode"><option value="general">العائلة والأصدقاء</option><option value="kids">الصغار</option></select></label><label>نوع التحدي<select id="category"><option value="mixed">منوّع</option><option value="quiz">أسئلة عامة</option><option value="visual">ألغاز بصرية</option><option value="act">حركات وتمثيل</option></select></label><label>عدد الجولات<input id="rounds" type="number" min="2" max="20" value="20"></label><label>وقت الإجابة (ثانية)<input id="seconds" type="number" min="5" max="120" value="30"></label></div>
+<label class="check"><input id="stealEnabled" type="checkbox" checked> تفعيل سرقة السؤال</label>
+<div class="rules" id="rules">الإجابة الصحيحة: 10 نقاط. السرقة: 5 نقاط خلال 10 ثوانٍ، مرة واحدة بعد الخطأ أو انتهاء الوقت. التمثيل لا يُسرق. الأدوار تتناوب؛ المقدم يدير الجولة. بنك محلي تجريبي.</div><button id="begin" class="primary wide">ابدأ التحدي ⚡</button></section>
+<section id="game" hidden>
+<div class="teams" id="scoreboard"><div class="team purple" id="team0"><div class="name" id="label0"></div><div class="score" id="score0">0</div><div class="turn" id="turn0"></div></div><div class="team gold" id="team1"><div class="name" id="label1"></div><div class="score" id="score1">0</div><div class="turn" id="turn1"></div></div></div>
+<div class="gamehead"><strong id="roundLabel"></strong><span class="pill" id="phaseLabel"></span><button id="quit" class="ghost mini">إنهاء اللعبة</button></div><div class="progress"><div id="progress"></div></div>
+<div class="panel qpanel"><div id="qtype" class="qtype"></div><div id="clock" class="timer">30</div><div class="timebar"><div id="timefill"></div></div><div class="visual" id="visual" hidden></div><h2 id="question" class="qtext"></h2><div id="secret" class="secret" hidden></div><div id="choices" class="choices" hidden></div><div id="notice" class="notice" role="status" aria-live="polite"></div><div id="controls" class="controls"></div></div>
+</section>
+<section id="finish" class="panel result" hidden><div style="font-size:60px">🏆</div><div class="eyebrow">النتيجة النهائية</div><h1 id="winner"></h1><p class="muted" id="endText"></p><div class="teams"><div class="team purple"><div id="finalName0" class="name"></div><div id="finalScore0" class="score"></div></div><div class="team gold"><div id="finalName1" class="name"></div><div id="finalScore1" class="score"></div></div></div><details><summary>تفاصيل الجولات</summary><div class="log" id="history"></div></details><div class="controls"><button id="replay" class="primary">العب مرة ثانية</button><button id="settings" class="ghost">تعديل الإعدادات</button></div></section>
+<footer>قد التحدي • تجربة محلية على جهاز واحد • لا يتم إرسال بيانات اللاعبين</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const quiz=(q,opts,a)=>({type:'quiz',q,opts,a});
+const visual=(v,q,opts,a)=>({type:'visual',v,q,opts,a});
+const act=word=>({type:'act',word,q:'مثّل الكلمة دون كلام، وخلي فريقك يخمّن!'});
+const banks={
+general:[
+quiz('ما عاصمة فلسطين؟',['رام الله','القدس','نابلس','الخليل'],1),
+quiz('أي كوكب يُعرف بالكوكب الأحمر؟',['الزهرة','عطارد','المريخ','زحل'],2),
+quiz('كم عدد أضلاع الشكل السداسي؟',['5','6','7','8'],1),
+quiz('ما أكبر محيط على الأرض؟',['الأطلسي','الهندي','الهادئ','المتجمد الشمالي'],2),
+quiz('ما العنصر الذي يرمز له O؟',['الذهب','الأكسجين','الحديد','الهيدروجين'],1),
+quiz('من مؤلف رواية رجال في الشمس؟',['غسان كنفاني','نجيب محفوظ','محمود درويش','توفيق الحكيم'],0),
+quiz('كم دقيقة في ثلاث ساعات؟',['120','150','180','200'],2),
+quiz('ما العضو الذي يضخ الدم؟',['الرئة','المعدة','القلب','الكبد'],2),
+quiz('في أي قارة تقع البرازيل؟',['آسيا','أفريقيا','أوروبا','أمريكا الجنوبية'],3),
+quiz('ما اللغة الرسمية في البرازيل؟',['الإسبانية','البرتغالية','الفرنسية','الإنجليزية'],1),
+quiz('ما الغاز الأكثر وفرة في الهواء الجاف؟',['الأكسجين','النيتروجين','الهيليوم','ثاني أكسيد الكربون'],1),
+quiz('ما أسرع حيوان بري؟',['الفهد الصياد','الأسد','الحصان','الفيل'],0),
+quiz('كم ضلعًا للمربع؟',['3','4','5','6'],1),
+quiz('ما وحدة قياس شدة التيار الكهربائي؟',['الفولت','الأوم','الأمبير','الواط'],2),
+visual('🍎 🍌 🍎 🍌 ❓','ما الرمز التالي في التسلسل؟',['🍇','🍌','🍎','🍓'],2),
+visual('🐝 + 🍯','أي حشرة تصنع العسل؟',['الفراشة','النحلة','النملة','الذبابة'],1),
+visual('🌙 ⭐ 🛏️','أي وقت تشير إليه الرموز؟',['الصباح','الظهيرة','الليل','العصر'],2),
+visual('🐘 🐈 🐁 🦒','أي حيوان من الصور له أطول رقبة؟',['الفيل','القطة','الفأر','الزرافة'],3),
+visual('⚽ ⚽ ⚽ + ⚽ ⚽','كم كرة تظهر؟',['3','4','5','6'],2),
+act('مصور فوتوغرافي'),act('ركوب الخيل'),act('طبيب أسنان'),act('صنع الكنافة'),act('صيد السمك')],
+kids:[
+quiz('كم عدد أيام الأسبوع؟',['5','6','7','8'],2),
+quiz('أي حيوان يقول مياو؟',['الكلب','القطة','البقرة','الحصان'],1),
+quiz('كم يساوي 3 + 4؟',['6','7','8','9'],1),
+quiz('ماذا نشرب عندما نعطش؟',['الماء','الرمل','الملح','الورق'],0),
+quiz('كم فصلًا في السنة؟',['2','3','4','5'],2),
+quiz('أي عضو نستخدم للرؤية؟',['الأنف','الأذن','العين','اليد'],2),
+quiz('ما لون الموز الناضج عادة؟',['أزرق','أصفر','بنفسجي','أسود'],1),
+quiz('ما صغير الدجاجة؟',['جرو','عجل','كتكوت','مهر'],2),
+quiz('أي شكل له ثلاثة أضلاع؟',['مربع','دائرة','مثلث','مستطيل'],2),
+quiz('متى تشرق الشمس عادة؟',['ليلًا','صباحًا','منتصف الليل','بعد الغروب'],1),
+quiz('كم عدد أصابع اليد الواحدة عادة؟',['3','4','5','6'],2),
+quiz('أي وسيلة تطير في السماء؟',['السيارة','القطار','الطائرة','الدراجة'],2),
+quiz('ما الحيوان الذي يعيش في الماء؟',['السمكة','الأرنب','الحصان','القطة'],0),
+quiz('أي من هذه فاكهة؟',['البطاطا','التفاح','الخس','الجزر'],1),
+visual('🐶 🐱 🐶 🐱 ❓','ما الصورة التالية؟',['🐱','🐶','🐭','🐰'],1),
+visual('🌈','ما اسم هذا الشيء؟',['القمر','المطر','قوس قزح','الشمس'],2),
+visual('🍓 🍓 🍓','كم حبة فراولة؟',['2','3','4','5'],1),
+visual('🚲 🚗 ✈️','أي رمز يمثل دراجة؟',['🚗','✈️','🚲','🚢'],2),
+visual('🐢 🐇','أي الحيوانين أبطأ عادة؟',['الأرنب','السلحفاة','كلاهما يطير','لا أحد'],1),
+act('فرشاة الأسنان'),act('قفز الأرنب'),act('أكل الموز'),act('قيادة السيارة'),act('السباحة')]
+};
+let state=null,ticker=null,sound=false,audio=null,secretShown=false,secretSeen=false;
+function beep(freq=600){if(!sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.2);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.22)}catch(e){}}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent='الصوت: '+(sound?'مفعّل':'مغلق');$('sound').setAttribute('aria-pressed',String(sound));if(sound)beep()};
+const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(v,min,max,def)=>Math.min(max,Math.max(min,Math.floor(Number(v)||def)));
+const typeNames={quiz:'سؤال عام',visual:'لغز بصري',act:'تحدي الحركات'};
+function available(){const pool=banks[$('mode').value];return $('category').value==='mixed'?pool:pool.filter(q=>q.type===$('category').value)}
+function adjust(){const n=Math.min(20,available().length);$('rounds').max=n;if(Number($('rounds').value)>n)$('rounds').value=n}
+$('mode').onchange=adjust;$('category').onchange=adjust;
+function selection(count){const pool=available();if($('category').value!=='mixed')return shuffle(pool).slice(0,count);if(count<3)return shuffle(pool).slice(0,count);const first=['quiz','visual','act'].map(t=>shuffle(pool.filter(q=>q.type===t))[0]);return shuffle(first.concat(shuffle(pool.filter(q=>!first.includes(q))).slice(0,count-3)))}
+function screen(id){['setup','game','finish'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function stop(){if(ticker!==null)clearInterval(ticker);ticker=null}
+function startGame(){stop();const count=clamp($('rounds').value,2,Math.min(20,available().length),20);$('rounds').value=count;const seconds=clamp($('seconds').value,5,120,30);$('seconds').value=seconds;state={names:[$('name0').value.trim()||'الفريق البنفسجي',$('name1').value.trim()||'الفريق الذهبي'],points:[0,0],questions:selection(count),seconds,steal:$('stealEnabled').checked,index:0,history:[]};screen('game');prepare()}
+function q(){return state.questions[state.index]}
+function original(){return state.index%2}
+function active(){return state.phase==='stealReady'||state.phase==='stealRunning'?1-original():original()}
+function prepare(){stop();state.phase='ready';state.left=state.seconds;state.limit=state.seconds;state.message='';state.tone='';state.answerShown=false;state.stolen=false;secretShown=false;secretSeen=false;render()}
+function status(message,tone=''){state.message=message;state.tone=tone}
+function setClock(){const left=Math.max(0,state.left);$('clock').textContent=String(left).padStart(2,'0');$('clock').classList.toggle('urgent',left<=5);$('timefill').style.width=(left/state.limit*100)+'%'}
+function run(isSteal){if(state.phase!==(isSteal?'stealReady':'ready'))return;if(q().type==='act'&&(!secretSeen||secretShown))return;stop();state.phase=isSteal?'stealRunning':'running';state.limit=isSteal?10:state.seconds;state.left=state.limit;state.deadline=Date.now()+state.limit*1000;status(isSteal?'فرصة واحدة للفريق الآخر!':'الوقت بدأ!');render();ticker=setInterval(()=>{const last=state.left;state.left=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));setClock();if(last!==state.left&&state.left>0&&state.left<=5)beep(420);if(state.left===0){stop();beep(220);miss('انتهى الوقت! ⏰')}},100)}
+function miss(message){if(!['running','stealRunning'].includes(state.phase))return;const wasSteal=state.phase==='stealRunning';stop();if(!wasSteal&&state.steal&&q().type!=='act'){state.phase='stealReady';state.left=10;state.limit=10;status(message+' فرصة السرقة للفريق الآخر.','error');render()}else endRound(null,0,message)}
+function answer(i){if(!['running','stealRunning'].includes(state.phase))return;if(Date.now()>=state.deadline){state.left=0;miss('انتهى الوقت! ⏰');return}if(i===q().a){const stolen=state.phase==='stealRunning';endRound(active(),stolen?5:10,stolen?'سرقة ناجحة! ⚡':'إجابة صحيحة! 🎉',stolen)}else miss('إجابة غير صحيحة!')}
+function markAct(correct){if(state.phase!=='running'||q().type!=='act')return;if(Date.now()>=state.deadline){state.left=0;miss('انتهى الوقت! ⏰');return}if(correct)endRound(original(),10,'تم التخمين بنجاح! 🎉');else miss('لم يتم التخمين.')}
+function endRound(team,points,message,stolen=false){stop();state.phase='resolved';state.answerShown=true;secretShown=false;state.stolen=stolen;if(team!==null)state.points[team]+=points;status(message+(points?' +'+points+' نقاط':''),points?'success':'error');state.history.push({n:state.index+1,question:q().type==='act'?q().word:q().q,team:team===null?'لا نقاط':state.names[team],points,stolen});beep(points?850:220);render()}
+function button(label,fn,cls='',disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.className=cls;b.disabled=disabled;b.onclick=fn;$('controls').append(b)}
+function render(){const cur=q(),phase=state.phase;for(let i=0;i<2;i++){$('label'+i).textContent=state.names[i];$('score'+i).textContent=state.points[i];$('team'+i).classList.toggle('active',phase!=='resolved'&&i===active());$('turn'+i).textContent=phase!=='resolved'&&i===active()?(phase.startsWith('steal')?'فرصة السرقة':'دور اللعب'):''}
+$('roundLabel').textContent='الجولة '+(state.index+1)+' / '+state.questions.length;$('progress').style.width=((state.index+(phase==='resolved'?1:0))/state.questions.length*100)+'%';$('phaseLabel').textContent={ready:'استعداد',running:'جاري التحدي',stealReady:'فرصة السرقة',stealRunning:'جاري السرقة',resolved:'انتهت الجولة'}[phase];$('qtype').textContent=typeNames[cur.type];$('question').textContent=cur.q;$('visual').hidden=!cur.v;$('visual').textContent=cur.v||'';$('notice').textContent=state.message;$('notice').className='notice '+state.tone;setClock();
+$('secret').hidden=!(cur.type==='act'&&(secretShown||phase==='resolved'));$('secret').textContent=cur.type==='act'?'الكلمة: '+cur.word:'';
+$('choices').replaceChildren();$('choices').hidden=cur.type==='act'||phase==='ready';if(cur.opts){cur.opts.forEach((opt,i)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(0x627+i)+' · '+opt;b.className='choice'+(phase==='resolved'&&i===cur.a?' right':'');b.disabled=!['running','stealRunning'].includes(phase);b.onclick=()=>answer(i);$('choices').append(b)})}
+$('controls').replaceChildren();
+if(phase==='ready'){if(cur.type==='act'){button(secretShown?'إخفاء الكلمة':'عرض الكلمة للممثّل فقط',()=>{secretShown=!secretShown;if(secretShown)secretSeen=true;render()},'ghost');button('ابدأ المؤقت',()=>run(false),'primary',!secretSeen||secretShown);if(!secretSeen) $('notice').textContent='أعطِ الجهاز للممثّل قبل عرض الكلمة.';else if(secretShown)$('notice').textContent='أخفِ الكلمة قبل أن يراها الفريق.'}else{button('ابدأ السؤال',()=>run(false),'primary')}}
+if(phase==='running'){if(cur.type==='act'){button('خمّن الفريق صح ✓',()=>markAct(true),'ok');button('لم يخمّن ✗',()=>markAct(false),'bad')}else button('تجاوز / لم يعرف',()=>miss('لم يتم اختيار إجابة.'),'ghost')}
+if(phase==='stealReady'){button('ابدأ السرقة • 10 ثوانٍ',()=>run(true),'primary');button('بدون سرقة',()=>endRound(null,0,'انتهت الجولة دون نقاط.'),'ghost')}
+if(phase==='stealRunning')button('تجاوز السرقة',()=>miss('انتهت فرصة السرقة.'),'ghost');
+if(phase==='resolved')button(state.index+1===state.questions.length?'عرض النتيجة 🏆':'السؤال التالي ←',()=>{state.index++;if(state.index===state.questions.length)finish(false);else prepare()},'primary');
+}
+function finish(early){stop();const p=state.points;$('winner').textContent=p[0]===p[1]?'تعادل الفريقان!':state.names[p[0]>p[1]?0:1]+' يفوز!';$('endText').textContent=(early?'إنهاء مبكر • ':'')+'تم حسم '+state.history.length+' من '+state.questions.length+' جولة.';for(let i=0;i<2;i++){$('finalName'+i).textContent=state.names[i];$('finalScore'+i).textContent=p[i]}$('history').replaceChildren();state.history.forEach(h=>{const div=document.createElement('div');div.textContent=h.n+'. '+h.question+' — '+h.team+' | '+h.points+' نقاط'+(h.stolen?' (سرقة)':'');$('history').append(div)});screen('finish')}
+$('begin').onclick=startGame;$('replay').onclick=startGame;$('settings').onclick=()=>screen('setup');$('quit').onclick=()=>{if(confirm('هل تريد إنهاء التحدي وعرض النتيجة الحالية؟'))finish(true)};adjust();
+</script></body></html>
